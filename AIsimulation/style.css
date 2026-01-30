@@ -1,0 +1,193 @@
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #f4f6f8;
+  }
+  
+  .app {
+    display: flex;
+    height: 65vh;
+  }
+  
+  .left-panel {
+    width: 28%;
+    padding: 12px;
+    background: #ffffff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    overflow-y: auto;
+  }
+  
+  .map-panel {
+    width: 72%;
+  }
+  
+  #map {
+    height: 100%;
+    width: 100%;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    background: white;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  
+  .sidebar h2 {
+    margin: 0 0 10px;
+    color: #4285F4;
+  }
+  
+  .card {
+    background: #f8f9fa;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+  
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #333;
+  }
+  
+  button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #4285F4;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  button:hover {
+    opacity: 0.9;
+  }
+  
+  button.run { 
+    background: #34A853;
+    font-weight: bold;
+  }
+  
+  button.reset { 
+    background: #EA4335; 
+  }
+  
+  select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  /* Metrics Panel */
+  .metrics {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f1f3f4;
+    border-radius: 8px;
+  }
+  
+  .metrics h3 {
+    margin: 0 0 10px;
+    color: #4285F4;
+    font-size: 16px;
+  }
+  
+  .metrics p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .metrics span {
+    font-weight: bold;
+    color: #34A853;
+    font-size: 18px;
+  }
+  
+  /* Decision Panel */
+  .decision-panel {
+    height: 35vh;
+    background: #ffffff;
+    padding: 12px;
+    overflow-y: auto;
+    border-top: 2px solid #e0e0e0;
+  }
+  
+  .decision-panel h2 {
+    margin: 0 0 12px;
+    color: #4285F4;
+    font-size: 18px;
+  }
+  
+  .decisionCard {
+    background: #fafafa;
+    border-left: 4px solid #4285F4;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+  }
+  
+  .decisionCard .title {
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .decisionCard .meta {
+    color: #555;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .decisionCard .meta div {
+    margin: 4px 0;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  
+  .actions button {
+    flex: 1;
+    padding: 6px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    margin-top: 0;
+  }
+  
+  .actions .approve {
+    background: #34A853;
+    color: white;
+  }
+  
+  .actions .override {
+    background: #EA4335;
+    color: white;
+  }
+  
+  /* Floating Message Box */
+  #messageBox {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    display: none;
+    z-index: 9999;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
