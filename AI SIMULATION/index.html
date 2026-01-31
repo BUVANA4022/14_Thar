@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="utf-8" />
+  <title>AI-Powered Emergency Decision System</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+      <!-- Box 1: Ambulance Configuration -->
+      <div class="config-panel panel">
+        <div class="panel-header">
+          <h2>🚑 Emergency Vehicle Configuration</h2>
+        </div>
+        <div class="panel-content">
+          <div class="ambulance-config">
+            <h3>Ambulance A</h3>
+            <div class="form-group">
+              <label>Start Location</label>
+              <input type="text" id="startA" placeholder="Click on map to select" readonly />
+            </div>
+            <div class="form-group">
+              <label>End Location</label>
+              <input type="text" id="endA" placeholder="Click on map to select" readonly />
+            </div>
+            <div class="form-group">
+              <label>Priority Level</label>
+              <select id="priorityA">
+                <option value="1">Priority 1 (Critical - Life Threatening)</option>
+                <option value="2">Priority 2 (Emergency)</option>
+                <option value="3">Priority 3 (Urgent)</option>
+                <option value="4">Priority 4 (Non-Urgent)</option>
+              </select>
+            </div>
+            <button onclick="selectAmbulancePoints('A', 'start')" class="btn-select">📍 Select Start (A)</button>
+            <button onclick="selectAmbulancePoints('A', 'end')" class="btn-select">🎯 Select End (A)</button>
+          </div>
+
+          <div class="ambulance-config">
+            <h3>Ambulance B</h3>
+            <div class="form-group">
+              <label>Start Location</label>
+              <input type="text" id="startB" placeholder="Click on map to select" readonly />
+            </div>
+            <div class="form-group">
+              <label>End Location</label>
+              <input type="text" id="endB" placeholder="Click on map to select" readonly />
+            </div>
+            <div class="form-group">
+              <label>Priority Level</label>
+              <select id="priorityB">
+                <option value="1">Priority 1 (Critical - Life Threatening)</option>
+                <option value="2">Priority 2 (Emergency)</option>
+                <option value="3">Priority 3 (Urgent)</option>
+                <option value="4">Priority 4 (Non-Urgent)</option>
+              </select>
+            </div>
+            <button onclick="selectAmbulancePoints('B', 'start')" class="btn-select">📍 Select Start (B)</button>
+            <button onclick="selectAmbulancePoints('B', 'end')" class="btn-select">🎯 Select End (B)</button>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn-run" onclick="runSimulation()">▶ Run Simulation</button>
+            <button class="btn-reset" onclick="resetSimulation()">↺ Reset Simulation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Log -->
+      <div class="process-panel panel">
+        <div class="panel-header">
+          <h2>📋 Process Log</h2>
+        </div>
+        <div class="panel-content">
+          <div id="processLog"></div>
+        </div>
+      </div>
+
+      <!-- Box 4: System Metrics -->
+      <div class="metrics-panel panel">
+        <div class="panel-header">
+          <h2>📊 System Metrics</h2>
+        </div>
+        <div class="panel-content">
+          <div class="metric-grid">
+            <div class="metric-card">
+              <div class="metric-value" id="aiSuggestions">0</div>
+              <div class="metric-label">AI Suggestions</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="humanApprovals">0</div>
+              <div class="metric-label">Human Approvals</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="overrides">0</div>
+              <div class="metric-label">Overrides</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="conflicts">0</div>
+              <div class="metric-label">Conflicts Resolved</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="greenCorridors">0</div>
+              <div class="metric-label">Green Corridors</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="totalDecisions">0</div>
+              <div class="metric-label">Total Decisions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 5: Export Memory -->
+      <div class="export-panel panel">
+        <div class="panel-header">
+          <h2>💾 Memory Management</h2>
+        </div>
+        <div class="panel-content">
+          <button class="btn-export" onclick="exportMemory()">📥 Export Decision Memory</button>
+          <button class="btn-export" onclick="importMemory()">📤 Import Decision Memory</button>
+          <button class="btn-export btn-danger" onclick="clearMemory()">🗑️ Clear All Memory</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleImport(event)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE COLUMN -->
+    <div class="middle-column">
+      <!-- Box 2: Map -->
+      <div class="map-panel panel">
+        <div class="panel-header">
+          <h2>🗺️ Real-Time Routing Visualization</h2>
+          <div class="live-indicator">
+            <span class="pulse"></span> LIVE
+          </div>
+        </div>
+        <div id="map"></div>
+      </div>
+
+      <!-- Box 3: AI Decision Memory -->
+      <div class="memory-panel panel">
+        <div class="panel-header">
+          <h2>🧠 AI Decision Memory Timeline</h2>
+          <button class="btn-small" onclick="toggleMemoryView()">Toggle View</button>
+        </div>
+        <div class="panel-content">
+          <div id="decisionMemoryList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+      <!-- Box 3: AI Recommendation & Reasoning -->
+      <div class="recommendation-panel panel">
+        <div class="panel-header">
+          <h2>🤖 AI Recommendation & Reasoning</h2>
+        </div>
+        <div class="panel-content">
+          <div id="aiRecommendation"></div>
+        </div>
+      </div>
+
+      <!-- Box 4: Override Logs -->
+      <div class="override-panel panel">
+        <div class="panel-header">
+          <h2>📋 Override History & Human Decisions</h2>
+        </div>
+        <div class="panel-content">
+          <div id="overrideLogsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="messageBox"></div>
+  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
